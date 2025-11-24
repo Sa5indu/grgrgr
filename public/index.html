@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Artist Career Timeline</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Artist Career Timeline</h1>
+            <div class="search-container">
+                <input type="text" id="searchInput" placeholder="Search for an artist...">
+                <button onclick="searchArtist()">Search</button>
+            </div>
+            <div id="searchResults" class="search-results"></div>
+        </header>
+
+        <main id="dashboard" style="display: none;">
+            <div class="artist-header">
+                <img id="artistImage" src="" alt="Artist Image">
+                <div class="artist-info">
+                    <h2 id="artistName"></h2>
+                    <p id="artistGenres"></p>
+                    <p>Popularity: <span id="artistPopularity"></span>/100</p>
+                    <p>Followers: <span id="artistFollowers"></span></p>
+                </div>
+            </div>
+
+            <div class="chart-section">
+                <h3>Release Timeline & Popularity Proxy</h3>
+                <p class="chart-note">Bar height represents track count. This visualizes activity over time.</p>
+                <div class="chart-container">
+                    <canvas id="timelineChart"></canvas>
+                </div>
+            </div>
+
+            <div class="grid-section">
+                <div class="card">
+                    <h3>Top Tracks</h3>
+                    <ul id="topTracksList"></ul>
+                </div>
+                <div class="card">
+                    <h3>Similar Artists</h3>
+                    <div id="relatedArtists" class="related-grid"></div>
+                </div>
+                <div class="card" style="grid-column: 1 / -1;">
+                    <h3>Featured Collaborations (Detected from Albums & Top Tracks)</h3>
+                    <div id="collaborations" class="related-grid"></div>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>
